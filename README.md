@@ -1,0 +1,41 @@
+# Custom Skills
+
+Qiyun Dai's library of custom skills for Codex. Each skill is a self-contained folder with a `SKILL.md` entrypoint and optional supporting resources.
+
+## Catalog
+
+| Skill | Purpose |
+| --- | --- |
+| [overnight-maintenance](skills/overnight-maintenance/SKILL.md) | Sustained, bounded project maintenance: find and verify useful fixes, simplifications, measured optimizations, and documentation corrections. Keep each change small while continuing until the deadline, an explicit budget, or evidence-backed exhaustion or blockage. |
+
+## Install
+
+Ask Codex to install an individual skill from this repository:
+
+```text
+$skill-installer install overnight-maintenance from https://github.com/qiyundai/custom-skills/tree/main/skills/overnight-maintenance
+```
+
+Codex detects newly installed skills automatically. If the skill does not appear, restart Codex. See the [official skills documentation](https://learn.chatgpt.com/docs/build-skills) for supported locations and invocation.
+
+## Use
+
+For an overnight maintenance run, invoke the installed skill with an explicit scope and duration:
+
+```text
+Start a Goal using $overnight-maintenance on this project for up to four hours. Keep each improvement small, verify each change, and continue while worthwhile work remains and time permits.
+```
+
+The skill respects project instructions and existing authorization. Pushing, opening pull requests, merging, deploying, and scheduling future runs need their own authorization. A time window is an upper bound; do not invent work to fill it.
+
+## Maintain the library
+
+Keep the source in `skills/<skill-name>/`. Include a `SKILL.md` with YAML `name` and `description`, and add `agents/openai.yaml` when UI metadata is useful. Update this catalog when adding a skill.
+
+Use the built-in `$skill-creator` to create or revise a skill, validate its metadata, and check it against realistic requests. Keep supporting files limited to resources the workflow actually uses. Publish only reusable instructions and resources: exclude credentials, private project data, machine-specific paths, and generated run artifacts. Preserve attribution and licensing when adapting third-party material.
+
+Installed skills are copies; editing this checkout does not automatically update an installed copy. After a revision, ask Codex to update the installed skill from this repository while preserving any local changes.
+
+## License
+
+[MIT](LICENSE).

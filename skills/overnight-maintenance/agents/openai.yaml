@@ -1,0 +1,4 @@
+interface:
+  display_name: "Overnight Maintenance"
+  short_description: "Sustained maintenance with small, verified changes"
+  default_prompt: "Start a Goal using $overnight-maintenance for up to four hours, keeping each change small while continuing to find, implement, and verify worthwhile improvements until the deadline, an explicit budget, or evidence-backed exhaustion or blockage."
