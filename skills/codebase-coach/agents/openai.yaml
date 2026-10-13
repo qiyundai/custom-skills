@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codebase Coach"
+  short_description: "Learn your codebase while features and fixes progress"
+  default_prompt: "Use $codebase-coach while working on this task: start at familiarity level 2, ask occasional questions about the code being changed, and personalize practice using my private local project history."

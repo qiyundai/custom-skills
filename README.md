@@ -6,6 +6,7 @@ Qiyun Dai's library of custom skills for Codex. Each skill is a self-contained f
 
 | Skill | Purpose |
 | --- | --- |
+| [codebase-coach](skills/codebase-coach/SKILL.md) | Optional codebase quizzes during features and fixes, five familiarity levels, and private per-project learning history stored outside Git repositories. |
 | [overnight-maintenance](skills/overnight-maintenance/SKILL.md) | Sustained, bounded project maintenance: find and verify useful fixes, simplifications, measured optimizations, and documentation corrections. Keep each change small while continuing until the deadline, an explicit budget, or evidence-backed exhaustion or blockage. |
 
 ## Install
@@ -19,6 +20,16 @@ $skill-installer install overnight-maintenance from https://github.com/qiyundai/
 Codex detects newly installed skills automatically. If the skill does not appear, restart Codex. See the [official skills documentation](https://learn.chatgpt.com/docs/build-skills) for supported locations and invocation.
 
 ## Use
+
+For learning while work progresses:
+
+```text
+Use $codebase-coach while fixing this bug. My familiarity with this project is 2/5. Keep quizzes light and remember my progress locally.
+```
+
+Levels range from newcomer (1) to deep familiarity (5). Questions cover the work in progress and the committed solution when commits are made. Ask for a hint, skip, change level, pause coaching, review progress, disable tracking, or forget a project's history at any time. The skill suggests adjustments from recent evidence while leaving the choice to you. Its Python helper keeps records outside repositories; quizzes never block completion of the engineering task.
+
+Learning history stays on disk as it grows. Task briefings retrieve at most five relevant topics; deeper evidence and aggregate progress are separate views. Helper responses have a 6,000-byte ceiling so a long history cannot turn into an unbounded context dump.
 
 For an overnight maintenance run, invoke the installed skill with an explicit scope and duration:
 
