@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Dev Toolkit"
+  short_description: "Choose game tools and test them against engine features"
+  default_prompt: "Use $game-dev-toolkit to pick an approach for this game feature and explain how to test it against the current implementation."
