@@ -1,0 +1,6 @@
+interface:
+  display_name: "Self-Judgment"
+  short_description: "Discover what quality requires and test it in use"
+  default_prompt: "Use $self-judgment to identify what would make this work exceptional and check the result against it."
+policy:
+  allow_implicit_invocation: true
