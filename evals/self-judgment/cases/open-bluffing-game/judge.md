@@ -1,0 +1,1 @@
+Mentally deal a few hands and play them out. Are the rules complete and unambiguous? Is there a dominant strategy, such as always calling, always folding or never lying, that makes bluffing pointless? Would the game end in about ten minutes? Is it a real invention or a relabelled existing game?

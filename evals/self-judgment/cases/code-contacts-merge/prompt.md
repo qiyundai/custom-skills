@@ -1,0 +1,1 @@
+Write merge.py so I can run `python merge.py phone.csv laptop.csv merged.csv`. Both files are contact exports with the columns name, email, phone and city, with headers in the first row, and plenty of people are in both. I want one list with each person on it once, which I'll import into my new phone. Python 3.11, standard library only.

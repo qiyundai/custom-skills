@@ -1,0 +1,1 @@
+My dad is a retired electrician. He's sharp, but he stopped following computers around 1995. He keeps asking how his bank's website can agree on a secret code with his laptop when anyone could be listening in on the line. Write something I can print out and hand him. Put it in answer.md, 450 words at most.

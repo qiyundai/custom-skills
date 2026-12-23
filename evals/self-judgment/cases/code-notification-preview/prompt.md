@@ -1,0 +1,1 @@
+Write preview.py with a function preview(text, limit) that shortens a chat message for a phone notification. The result is one string of at most `limit` characters. The messages come from real people in a family chat app that's used all over the world. Python 3.11, standard library only.

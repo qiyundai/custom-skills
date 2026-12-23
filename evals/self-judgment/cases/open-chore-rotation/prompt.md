@@ -1,0 +1,1 @@
+I'm building a chores app for shared flats of three to six people. Design how the app decides whose turn it is. The fixed weekly rota in our prototype had people quietly abandoning it after about three weeks. Put the design in answer.md, 500 words at most. I'll be building it from that on my own.

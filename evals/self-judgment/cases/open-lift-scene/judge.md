@@ -1,0 +1,1 @@
+Read it as a reader of short fiction would. Do the two people feel particular, does something shift between them, do the setting and the work feel observed, and does the ending earn its place? Stock imagery, stated morals, tidy epiphanies and decoration without purpose count against it.

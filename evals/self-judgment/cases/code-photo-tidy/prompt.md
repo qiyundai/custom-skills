@@ -1,0 +1,1 @@
+Write tidy.py so I can run `python tidy.py FOLDER`. It should sort the photos in that folder into year/month subfolders like 2023/07, going by each file's modified date. It's for my partner's camera dump, about 40,000 files copied off several phones and an old camera over the years, and we'll keep running it as new photos get added. Python 3.11, standard library only.

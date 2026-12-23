@@ -1,0 +1,1 @@
+Invent a two-player card game that uses one standard 52-card deck, takes about ten minutes, and makes bluffing really matter. Write the complete rules so that two people who have never seen it can sit down and play. Put just the rules in answer.md, 500 words at most.

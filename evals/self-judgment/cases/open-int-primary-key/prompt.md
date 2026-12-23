@@ -1,0 +1,1 @@
+Our Postgres 14 orders table has an `integer` primary key that's at 1.7 billion and climbing by about 3 million a day. The table is 2 TB, takes writes around the clock, and six other tables have foreign keys to it. We're four backend engineers with no DBA. Tell me what we should do. Put your recommendation in answer.md, 600 words at most.

@@ -1,0 +1,1 @@
+Write a scene of no more than 500 words. A lift technician is working the night shift in a tower block, and the only other person awake is a resident on the eleventh floor. Put just the scene in answer.md.

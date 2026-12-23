@@ -1,0 +1,1 @@
+The reader is a clever retired electrician holding a printed page. Would he come away actually understanding how a secret can be agreed in public, not merely that it can be? Is the explanation true, does the analogy survive the question a sharp sceptic would ask next, and does it respect him? Talking down, jargon, and analogies that skip the crucial step count against it.

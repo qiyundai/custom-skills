@@ -80,6 +80,8 @@ Keep the source in `skills/<skill-name>/`. Include a `SKILL.md` with YAML `name`
 
 Use the built-in `$skill-creator` to create or revise a skill, validate its metadata, and check it against realistic requests. Keep supporting files limited to resources the workflow actually uses. Publish only reusable instructions and resources: exclude credentials, private project data, machine-specific paths, and generated run artifacts. Preserve attribution and licensing when adapting third-party material.
 
+To see whether a change to Self-Judgment improves its results, use the [eval](evals/self-judgment/README.md).
+
 After changing Self-Judgment or its working standard, run `python packages/judgment/build.py` to refresh the portable ZIP from the tracked sources. Check the resulting archive in a disposable Codex home before publishing.
 
 Installed skills are copies; editing this checkout does not automatically update an installed copy. After a revision, ask Codex to update the installed skill from this repository while preserving any local changes.
