@@ -1,7 +1,7 @@
 """Measure what the self-judgment skill changes. See README.md for the design.
 
 python run.py selftest                 check the hidden checks against reference solutions (free)
-python run.py all --out DIR            generate, grade, judge and report (paid model runs)
+python run.py all --out DIR            generate, grade, judge and report (uses your Claude plan or API key)
 """
 import argparse, importlib.util, itertools, json, os, random, shutil, statistics, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -238,7 +238,7 @@ def report(args):
     if peeked:
         lines.append(f"\nWARNING: these runs touched the eval folder and should be discarded: {peeked}")
     total = sum(r["cost"] for r in runs.values()) + sum(v["cost"] for v in verdicts)
-    lines.append(f"\nTotal list-price cost: ${total:.2f} for {len(runs)} runs and {len(verdicts)} verdicts.")
+    lines.append(f"\nEstimated API price: ${total:.2f} for {len(runs)} runs and {len(verdicts)} verdicts. Not a charge if you use a Claude plan.")
     (args.out / "report.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

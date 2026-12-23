@@ -11,9 +11,9 @@ python run.py selftest
 python run.py all --out results/my-run
 ```
 
-`selftest` is free. It confirms that the hidden checks accept a good solution and reject a missing one. `all` makes paid model runs, writes `report.md` in the output folder and skips anything already done, so run the same command again after an interruption. To go faster, start one process each for `--case code`, `--case open` and `--case routine` with the same `--out`, then finish with `python run.py report` and the same `--out`.
+`selftest` is free. It confirms that the hidden checks accept a good solution and reject a missing one. `all` runs the models, writes `report.md` in the output folder and skips anything already done, so run the same command again after an interruption. To go faster, start one process each for `--case code`, `--case open` and `--case routine` with the same `--out`, then finish with `python run.py report` and the same `--out`.
 
-With the default models and three runs per case, expect about 12 minutes and $36 at list prices. Add `--runs 1` for a quick look or `--case toast` for a single case.
+With the default models and three runs per case, expect about 12 minutes. If `claude` is signed in with a Claude plan, the runs count toward that plan's usage limits and the dollar figures in the report are only estimates of what the same work would cost through the API (about $36). If it uses an API key, that is roughly what you will be billed. Add `--runs 1` for a quick look or `--case toast` for a single case.
 
 Use a new `--out` folder after changing the skill, a case, the model or the effort level. Old results are reused by name and would otherwise be mixed in.
 
