@@ -50,16 +50,17 @@ def generate(job, args):
     prompt = (HERE / "cases" / case / "prompt.md").read_text()
     if named:
         prompt = "Use the self-judgment skill for this.\n\n" + prompt
-    # For `auto` on substantive work only the opening move matters, so stop there.
-    first_move_only = arm == "auto" and kind(case) != "routine"
+    # For `auto` on substantive work only the opening matters: a skill loaded after the work is written
+    # is too late. A few turns allow for looking around the folder first.
+    opening_only = arm == "auto" and kind(case) != "routine"
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         if skill:
             shutil.copytree(skill, work / ".claude" / "skills" / "self-judgment")
         events, result = claude(prompt, work, args.weak_model if arm == "weak" else args.model, args.effort,
                                 "--tools", TOOLS, "--allowedTools", TOOLS,
-                                "--max-turns", "1" if first_move_only else "60")
-        if result["is_error"] and not first_move_only:
+                                "--max-turns", "4" if opening_only else "60")
+        if result["is_error"] and not opening_only:
             raise RuntimeError(f"{case}/{arm}/{n}: {result.get('subtype')} {str(result.get('result'))[:200]}")
         shutil.rmtree(dest, ignore_errors=True)
         shutil.copytree(work, dest / "work", ignore=shutil.ignore_patterns(".claude", "__pycache__"))
@@ -229,7 +230,7 @@ def report(args):
             rs = [r for c in names for r in of(c, arm)]
             if rs:
                 m = {f: statistics.fmean(r[f] for r in rs) for f in ("cost", "seconds", "output_tokens")}
-                note = " (first move only)" if arm == "auto" and k != "routine" else ""
+                note = " (opening moves only)" if arm == "auto" and k != "routine" else ""
                 lines.append(f"| {k} | {arm}{note} | ${m['cost']:.3f} | {m['seconds']:.0f} | {m['output_tokens']:.0f} | {sum(r['fired'] for r in rs)}/{len(rs)} |")
     right = [score(r) for c in cases["routine"] for a in ARMS for r in of(c, a)]
     lines += ["", f"Routine tasks answered correctly: {sum(s == 1 for s in right)}/{len(right)}."]

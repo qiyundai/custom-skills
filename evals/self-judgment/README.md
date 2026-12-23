@@ -11,7 +11,9 @@ python run.py selftest
 python run.py all --out results/my-run
 ```
 
-`selftest` is free. It confirms that the hidden checks accept a good solution and reject a missing one. `all` makes paid model runs, writes `report.md` in the output folder and skips anything already done, so run the same command again after an interruption. To go faster, start one process each for `--case code`, `--case open` and `--case routine` with the same `--out`, then finish with `python run.py report`.
+`selftest` is free. It confirms that the hidden checks accept a good solution and reject a missing one. `all` makes paid model runs, writes `report.md` in the output folder and skips anything already done, so run the same command again after an interruption. To go faster, start one process each for `--case code`, `--case open` and `--case routine` with the same `--out`, then finish with `python run.py report` and the same `--out`.
+
+With the default models and three runs per case, expect about 12 minutes and $36 at list prices. Add `--runs 1` for a quick look or `--case toast` for a single case.
 
 Use a new `--out` folder after changing the skill, a case, the model or the effort level. Old results are reused by name and would otherwise be mixed in.
 
@@ -22,7 +24,7 @@ Use a new `--out` folder after changing the skill, a case, the model or the effo
 | `none` | The request alone. |
 | `skill` | The skill is installed and the request asks for it by name. |
 | `generic` | The same as `skill`, but the body only says to think carefully and double-check. A win over this arm comes from what the skill says, not from being told to try harder. |
-| `auto` | The skill is installed and the request does not mention it. This shows whether it loads by itself. |
+| `auto` | The skill is installed and the request does not mention it. This shows whether it loads by itself. On open and code cases the run stops after four turns, because loading it after the work is written is too late. |
 | `weak` | The request alone, given to a smaller model. If the eval cannot separate this from `none`, it is too blunt for a tie elsewhere to mean much. |
 
 ## What it measures
